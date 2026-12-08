@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UJIAN KOSAKATA BAB 11~20</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI','Hiragino Sans','Yu Gothic',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.container{background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:760px;width:100%;padding:30px;position:relative}
+h1{font-size:1.4em;color:#333;margin-bottom:6px;text-align:center}
+.subtitle{text-align:center;color:#888;font-size:.85em;margin-bottom:20px}
+.menu{text-align:center}.menu .btn{margin-top:12px}
+.menu-desc{color:#666;font-size:.95em;margin-bottom:8px;line-height:1.6}
+.badge-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.badge{background:#f0f2ff;color:#667eea;padding:6px 14px;border-radius:20px;font-size:.85em;font-weight:600}
+.mode-explanation{background:#f8f9ff;border-radius:12px;padding:14px 16px;margin:16px 0;text-align:left;font-size:.88em;line-height:1.65;color:#444;border-left:4px solid #667eea}
+.mode-explanation>strong{color:#667eea;display:block;margin-bottom:8px;font-size:.95em}
+.mode-item{margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #dde1ff}
+.mode-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.mode-item small{display:block;color:#666;margin-top:3px}
+.session-box{background:#f8f9ff;border:2px dashed #667eea;border-radius:12px;padding:15px;margin:15px 0;text-align:left}
+.session-info{display:flex;align-items:center;gap:8px;font-size:.95em;color:#444;flex-wrap:wrap}
+.session-info strong{color:#667eea;font-family:monospace;font-size:1.1em;background:#e8ecff;padding:2px 8px;border-radius:6px}
+.session-btn{background:#667eea;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-size:.85em;margin-top:10px;width:100%;font-weight:700}
+.input-group{text-align:left;margin-bottom:15px}
+.input-group label{display:block;font-size:.9em;font-weight:600;color:#444;margin-bottom:5px}
+.input-group input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:1em;outline:none}
+.progress-bar{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:20px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);width:0%;transition:width .3s}
+.info-row{display:flex;justify-content:space-between;font-size:.85em;color:#666;margin-bottom:12px;font-weight:600}
+.timer-box{background:#fff3cd;color:#856404;padding:4px 12px;border-radius:20px;font-weight:700;font-size:.85em}
+.timer-box.warning{background:#f8d7da;color:#721c24;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.question{font-size:1.05em;color:#222;margin-bottom:20px;line-height:1.75;min-height:60px;white-space:pre-line}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.option{padding:14px 18px;border:2px solid #e0e0e0;border-radius:12px;cursor:pointer;font-size:1em;color:#333;background:#fafafa;text-align:left;display:flex;align-items:center;gap:10px}
+.option:hover:not(.disabled){border-color:#667eea;background:#f0f2ff;transform:translateX(4px)}
+.option .label{font-weight:700;color:#667eea;min-width:22px}
+.option.correct{background:#d4edda;border-color:#28a745;color:#155724}.option.correct .label{color:#28a745}
+.option.wrong{background:#f8d7da;border-color:#dc3545;color:#721c24}.option.wrong .label{color:#dc3545}
+.option.disabled{cursor:not-allowed}.option.selected{border-color:#667eea;background:#e8ecff}
+.feedback{padding:12px 14px;border-radius:10px;font-weight:600;margin-bottom:15px;display:none;text-align:left;line-height:1.6}
+.feedback.show{display:block}.feedback.correct{background:#d4edda;color:#155724}.feedback.wrong{background:#f8d7da;color:#721c24}
+.feedback small{display:block;margin-top:6px;font-weight:400;opacity:.85;white-space:pre-line}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:1em;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#667eea,#764ba2);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:#eee;color:#333}.btn.success{background:linear-gradient(90deg,#28a745,#20c997)}.btn.danger{background:linear-gradient(90deg,#dc3545,#c82333)}.btn-row{display:flex;gap:10px}
+.result-screen{text-align:center;display:none}.result-screen.show{display:block}
+.score-big{font-size:3.5em;font-weight:800;background:linear-gradient(90deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:10px 0}
+.result-detail{color:#666;margin-bottom:20px;font-size:1.05em;line-height:1.6}
+.review-list{text-align:left;margin-top:20px;max-height:420px;overflow-y:auto}
+.review-item{padding:12px;border-bottom:1px solid #eee;font-size:.9em}
+.review-item.correct{border-left:4px solid #28a745}.review-item.wrong{border-left:4px solid #dc3545}
+.review-q{font-weight:600;margin-bottom:4px;color:#333;white-space:pre-line}.review-a{color:#666;font-size:.9em}
+.review-a .ok{color:#28a745;font-weight:700}.review-a .no{color:#dc3545;font-weight:700}
+.review-p{color:#444;margin-top:6px;font-size:.88em;background:#f8f9ff;padding:8px 10px;border-radius:6px;border-left:3px solid #667eea;white-space:pre-line}
+.lb-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:.92em}
+.lb-table th,.lb-table td{padding:8px 10px;text-align:left;border-bottom:1px solid #eee}
+.lb-table th{background:#f0f2ff;color:#667eea;font-weight:700}
+.lb-empty{color:#999;text-align:center;padding:30px;font-style:italic}
+.hidden{display:none!important}
+.countdown-overlay{position:fixed;inset:0;background:rgba(20,20,40,.92);display:flex;justify-content:center;align-items:center;z-index:9999;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.countdown-overlay.show{opacity:1;pointer-events:auto}
+.countdown-number{font-size:8rem;font-weight:900;color:#fff;text-shadow:0 0 40px rgba(102,126,234,.9),0 0 80px rgba(118,75,162,.8);line-height:1;transform:scale(.4);opacity:0;letter-spacing:4px;text-align:center}
+.countdown-number.pop{animation:countdownPop .85s cubic-bezier(.2,.9,.3,1.3) forwards}
+.countdown-number.go{font-size:4.5rem;background:linear-gradient(90deg,#ffd86b,#ff8fb1,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:6px}
+@keyframes countdownPop{0%{transform:scale(.4) rotate(-8deg);opacity:0}40%{transform:scale(1.15) rotate(2deg);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.countdown-hint{color:#cfd4ff;font-size:.95em;letter-spacing:1px;margin-top:20px;opacity:0;animation:hintFade 1s .3s forwards;text-transform:uppercase}
+@keyframes hintFade{to{opacity:.8}}
+.lobby-header{background:linear-gradient(90deg,#667eea,#764ba2);color:#fff;padding:14px 18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:12px}
+.lobby-header .count-pill{background:#fff;color:#667eea;padding:4px 12px;border-radius:20px;font-size:.95em}
+.lobby-list-wrap{background:#f8f9ff;border-radius:12px;padding:12px;max-height:400px;overflow-y:auto;margin-bottom:15px;border:1px solid #e0e6ff}
+.student-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:8px;background:#fff;border-left:4px solid #667eea;flex-wrap:wrap}
+.student-row.kicked{background:#f8d7da;border-left-color:#dc3545;opacity:.7}
+.student-row.finished{background:#d4edda;border-left-color:#28a745}
+.student-info{flex:1;min-width:180px}.student-info strong{color:#333;font-size:.95em}.student-meta{font-size:.75em;color:#888;margin-top:2px}
+.progress-strip{display:flex;gap:2px;flex-wrap:wrap;margin:4px 0}
+.pcell{width:14px;height:14px;border-radius:3px;background:#e0e0e0}.pcell.correct{background:#28a745}.pcell.wrong{background:#dc3545}
+.kick-btn{background:#dc3545;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.75em;font-weight:700}
+.kick-btn:disabled{background:#ccc;cursor:not-allowed}
+.notice-box{background:#fff3cd;border-left:4px solid #ffc107;color:#856404;padding:14px 16px;border-radius:10px;font-weight:600;font-size:.92em;line-height:1.5;margin:15px 0;text-align:left}
+.btn-start-big{background:linear-gradient(90deg,#28a745,#20c997)!important;font-size:1.1em!important;padding:16px!important;animation:startPulse 2s infinite}
+@keyframes startPulse{0%,100%{box-shadow:0 6px 20px rgba(40,167,69,.35)}50%{box-shadow:0 6px 30px rgba(40,167,69,.6)}}
+.live-dot{display:inline-block;width:8px;height:8px;background:#28a745;border-radius:50%;margin-right:6px;animation:liveBlink 1.2s infinite}
+@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.3}}
+.badge-status{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.7em;font-weight:700;margin-left:6px}
+.badge-status.waiting{background:#fff3cd;color:#856404}.badge-status.playing{background:#cce5ff;color:#004085}.badge-status.done{background:#d4edda;color:#155724}.badge-status.out{background:#f8d7da;color:#721c24}
+#retry-send-btn{display:none;max-width:280px;margin:0 auto 12px auto;background:linear-gradient(90deg,#ffc107,#fd7e14)!important;color:#fff!important;font-size:.92em}
+#toast-notification{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:14px 22px;border-radius:10px;z-index:10000;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.4);max-width:90%;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.cheat-banner{position:fixed;top:0;left:0;right:0;z-index:10001;background:#dc3545;color:#fff;text-align:center;padding:12px 16px;font-weight:700;font-size:.95em;display:none;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.cheat-banner.show{display:block;animation:pulse 1s infinite}
+.cheat-count{position:fixed;top:10px;right:10px;z-index:10001;background:#dc3545;color:#fff;padding:6px 12px;border-radius:20px;font-weight:700;font-size:.8em;display:none}
+.cheat-count.show{display:block}
+@media(max-width:500px){.container{padding:20px}.countdown-number{font-size:6rem}.countdown-number.go{font-size:2.8rem}.pcell{width:12px;height:12px}}
+</style>
+</head>
+<body>
+<div id="cheat-banner" class="cheat-banner">⚠️ PERINGATAN: Jangan pindah tab / mengecilkan layar!</div>
+<div id="cheat-count" class="cheat-count">⚠️ Pelanggaran: 0</div>
+<div class="container">
+<div id="countdown-overlay" class="countdown-overlay"><div id="countdown-number" class="countdown-number"></div><div class="countdown-hint" id="countdown-hint">Bersiap…</div></div>
+<div id="menu-screen" class="menu">
+<h1>🇯🇵 UJIAN KOSAKATA BAB 11~20</h1><p class="subtitle" id="menu-subtitle">200 Soal • Sumber: KOTOBA BAB 1~35</p>
+<div class="badge-row"><span class="badge" id="timer-badge">⏱️ 20s / soal</span><span class="badge">🔀 Soal Acak</span><span class="badge">🔀 Jawaban Acak</span><span class="badge">🏆 Leaderboard</span><span class="badge">🔊 Suara</span><span class="badge">🛡️ Anti-Contek</span></div>
+<div class="session-box"><div class="session-info">🗂️ Sesi Aktif: <strong id="session-id-display">Memuat...</strong></div><p style="font-size:.8em;color:#666;margin-top:8px;">*Klik tombol di bawah untuk menyalin link sesi ini dan bagikan ke siswa.</p><button class="session-btn" id="copy-session-btn">📋 Salin Link Sesi</button></div>
+<div class="input-group"><label>Nama Siswa</label><input type="text" id="student-name" placeholder="Masukkan nama lengkap..." /></div>
+<div class="input-group"><label>Kelas</label><input type="text" id="student-class" placeholder="Contoh: X-A / XII IPA 1" /></div>
+<p class="menu-desc">Pilih mode di bawah ini:</p>
+<div class="mode-explanation"><strong>📖 Penjelasan Mode Latihan &amp; Ujian</strong><div class="mode-item"><strong>🎯 Mode Latihan (Penjelasan Langsung)</strong><small>Setelah menjawab, langsung muncul <b>✅ Benar / ❌ Salah + 💡 penjelasan</b>. Cocok untuk belajar sambil memahami arti kosakata.</small></div><div class="mode-item"><strong>📊 Mode Ujian (Penjelasan Setelah Selesai)</strong><small>Masuk ruang tunggu. Menunggu guru menekan MULAI. Selama ujian <b>tidak ada penjelasan</b>. Skor + review + penjelasan baru muncul <b>setelah ujian selesai</b>.</small></div><div class="mode-item"><strong>📤 Laporan Otomatis</strong><small>Nilai otomatis dikirim ke Google Sheets dan Email Guru. Sumber soal: KOTOBA BAB 1~35.</small></div></div>
+<button class="btn" id="start-normal-btn">🎯 Mode Latihan (Penjelasan Langsung)</button>
+<button class="btn secondary" id="start-exam-btn">📊 Mode Ujian (Penjelasan Setelah Selesai)</button>
+<button class="btn secondary" id="show-lb-btn">🏆 Lihat Leaderboard</button>
+</div>
+<div id="waiting-screen" class="hidden">
+<h1>⏳ Ruang Tunggu Ujian</h1><p class="subtitle">Menunggu instruksi guru untuk memulai…</p>
+<div class="lobby-header"><span><span class="live-dot"></span>👥 SISWA SUDAH LOGIN</span><span class="count-pill" id="waiting-count">0</span></div>
+<div class="lobby-list-wrap" id="waiting-list"><p class="lb-empty">Belum ada siswa yang login.</p></div>
+<div class="notice-box">🔔 <b>Ujian ini akan dimulai oleh guru. Bersiaplah!</b><br><span style="font-size:.85em;font-weight:400;">⚠️ Selama ujian jangan pindah tab / minimize / split layar. 3x pelanggaran = ujian dihentikan otomatis. Penjelasan baru muncul setelah selesai.</span></div>
+<div style="text-align:center;padding:10px;background:#f8f9ff;border-radius:10px;color:#667eea;font-size:.85em;">👋 Login sebagai <strong id="waiting-name">-</strong> (<span id="waiting-class">-</span>)</div>
+<button class="btn secondary" style="margin-top:15px;" id="waiting-back-btn">↩️ Kembali ke Menu</button>
+</div>
+<div id="teacher-screen" class="hidden">
+<h1>👨‍🏫 Panel Kontrol Guru</h1><p class="subtitle">Sesi: <strong id="teacher-session">-</strong> • Status: <strong id="teacher-status" style="color:#856404;">WAITING</strong></p>
+<div class="lobby-header"><span><span class="live-dot"></span>👥 SISWA SUDAH LOGIN</span><span class="count-pill" id="teacher-count">0</span></div>
+<div class="lobby-list-wrap" id="teacher-list"><p class="lb-empty">Belum ada siswa yang login.</p></div>
+<button class="btn success btn-start-big" id="teacher-start-btn">▶️ MULAI UJIAN SEKARANG</button>
+<div class="btn-row" style="margin-top:14px;"><button class="btn danger" id="teacher-end-btn">🛑 AKHIRI UJIAN</button><button class="btn secondary" id="teacher-reset-btn">🔄 Reset Sesi</button></div>
+<div class="btn-row" style="margin-top:10px;"><button class="btn secondary" id="teacher-copy-link-btn">📋 Salin Link Siswa</button></div>
+<p style="font-size:.75em;color:#888;margin-top:14px;line-height:1.5;text-align:center;">💡 🟩 = Benar • 🟥 = Salah • ⬜ = Belum dijawab • ⚠️ = Pelanggaran anti-contek</p>
+</div>
+<div id="quiz-screen" class="hidden">
+<div class="info-row"><span id="progress-text">Soal 1 / 0</span><span id="timer-display" class="timer-box">⏱️ 20s</span><span id="score-text">Skor: 0</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="question" id="question-text"></div><div class="options" id="options-container"></div><div class="feedback" id="feedback"></div>
+<button class="btn" id="next-btn" disabled>Lanjut →</button>
+</div>
+<div id="result-screen" class="result-screen"><h1>🎉 Selesai!</h1><div class="score-big" id="final-score">0</div><p class="result-detail" id="final-detail"></p><p id="send-status" style="color:#667eea;font-weight:600;font-size:.9em;margin-bottom:10px;"></p><button class="btn secondary" id="retry-send-btn">📤 Kirim Ulang Laporan</button><div class="review-list" id="review-list"></div><div class="btn-row" style="margin-top:20px;"><button class="btn" id="restart-btn">🔄 Ulangi Quiz</button><button class="btn secondary" id="back-menu-btn">🏠 Menu</button></div></div>
+<div id="lb-screen" class="hidden"><h1>🏆 Leaderboard</h1><p class="subtitle">Top 10 skor terbaik (tersimpan di browser ini)</p><div id="lb-content"></div><div class="btn-row" style="margin-top:20px;"><button class="btn secondary" id="clear-lb-btn">🗑️ Hapus Semua</button><button class="btn" id="lb-back-btn">🏠 Menu</button></div></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+const GOOGLE_SCRIPT_URL='https://script.google.com/macros/s/AKfycbyMRhzfpI6fJRNe2PDoc1lUMiCiKfQrjKUby0W3tDP92O3zpJtdkOFlWHS4Dtcl4E1L/exec';
+const FIREBASE_CONFIG={apiKey:"AIzaSyDBXvQ3LExfKj9fiqIjdtGEGXZUOE5glH8",authDomain:"latihan-jft-2babd.firebaseapp.com",databaseURL:"https://latihan-jft-2babd-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"latihan-jft-2babd",storageBucket:"latihan-jft-2babd.firebasestorage.app",messagingSenderId:"764329716559",appId:"1:764329716559:web:b946f62d881ab7ab43b33a"};
+const CONFIG={minTimePerQuestion:20,maxTimePerQuestion:60,timePerQuestion:0,shuffleQuestions:true,shuffleOptions:true,soundEnabled:true,leaderboardKey:'kotoba_bab11_20_set2_leaderboard_v1',maxLeaderboard:10};
+let studentName="",studentClass="",isTeacher=false,myStudentId=null,quizEnded=false,resultShown=false,lastReportPayload=null,sendingReport=false,activeListeners=[],quizControlBound=false,wasKicked=false;
+firebase.initializeApp(FIREBASE_CONFIG);const db=firebase.database();
+function getSessionInfo(){const p=new URLSearchParams(window.location.search);const s=p.get('sesi');if(s)return s.replace(/[^a-zA-Z0-9_\-]/g,'');const n=new Date();return `SESI-${n.getFullYear()}${String(n.getMonth()+1).padStart(2,'0')}${String(n.getDate()).padStart(2,'0')}`;}
+let CURRENT_SESSION=getSessionInfo();
+function detectRole(){const p=new URLSearchParams(window.location.search);return p.get('guru')==='1'||p.get('role')==='guru';}
+const QUESTIONS=[
+{q:"Apa bahasa Jepang dari kata ini?\n\nKedua Orang Tua\n\nPilih bahasa Jepang yang benar.",o:["実習生(じっしゅうせい)","お姉さん(おねえさん)","両親(りょうしん)","送ります(おくります)"],a:2,p:"Kedua Orang Tua = 両親(りょうしん) (Bab 11)",t:20},
+{q:"Apa arti dari kata ini?\n\n実習生(じっしゅうせい)\n\nPilih arti bahasa Indonesia yang benar.",o:["Peserta Praktek","Kakak Perempuan","Mengirim Surat","Beristirahat Sebentar"],a:0,p:"実習生 = Peserta Praktek (Bab 11)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKakak Perempuan (Orang Lain)\n\nPilih bahasa Jepang yang benar.",o:["送ります(おくります)","休憩します(きゅうけいします)","見学します(けんがくします)","お姉さん(おねえさん)"],a:3,p:"Kakak Perempuan = お姉さん(おねえさん) (Bab 11)",t:20},
+{q:"Apa arti dari kata ini?\n\n休憩します(きゅうけいします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Meninjau","Beristirahat Sebentar","Praktek","Makan Bersama"],a:1,p:"休憩します = Beristirahat Sebentar (Bab 11) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMeninjau\n\nPilih bahasa Jepang yang benar.",o:["自習します(じしゅうします)","見学します(けんがくします)","食事します(しょくじします)","断食します(だんじきします)"],a:1,p:"Meninjau = 見学します (Bab 11) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n自習します(じしゅうします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Makan Bersama","Berpuasa","Praktek","Telepon Internasional"],a:2,p:"自習します = Praktek / Belajar Mandiri (Bab 11) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMakan Bersama\n\nPilih bahasa Jepang yang benar.",o:["食事します(しょくじします)","断食します(だんじきします)","国際電話(こくさいでんわ)","Tシャツ"],a:0,p:"Makan Bersama = 食事します (Bab 11) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n国際電話(こくさいでんわ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Kaos","Konser","Telepon Internasional","Pusat Pelatihan"],a:2,p:"国際電話 = Telepon Internasional (Bab 11)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKaos\n\nPilih bahasa Jepang yang benar.",o:["コンセート","トレーニングセンター","ドーナツ","Tシャツ"],a:3,p:"Kaos = Tシャツ (Bab 11)",t:20},
+{q:"Apa arti dari kata ini?\n\nコンセート\n\nPilih arti bahasa Indonesia yang benar.",o:["Konser","Pusat Pelatihan","Donat","Hamburger"],a:0,p:"コンセート = Konser (Bab 11)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPusat Pelatihan\n\nPilih bahasa Jepang yang benar.",o:["ドーナツ","トレーニングセンター","ハンバーガー","バナナ"],a:1,p:"Pusat Pelatihan = トレーニングセンター (Bab 11)",t:20},
+{q:"Apa arti dari kata ini?\n\nドーナツ\n\nPilih arti bahasa Indonesia yang benar.",o:["Hamburger","Pisang","Donat","Susu"],a:2,p:"ドーナツ = Donat (Bab 11)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nHamburger\n\nPilih bahasa Jepang yang benar.",o:["ハンバーガー","バナナ","ミルク","いくつ"],a:0,p:"Hamburger = ハンバーガー (Bab 11)",t:20},
+{q:"Apa arti dari kata ini?\n\nバナナ\n\nPilih arti bahasa Indonesia yang benar.",o:["Susu","Berapa Buah?","Selalu","Pisang"],a:3,p:"バナナ = Pisang (Bab 11)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSusu\n\nPilih bahasa Jepang yang benar.",o:["いくつ","ミルク","いつも","だから"],a:1,p:"Susu = ミルク (Bab 11)",t:20},
+{q:"Apa arti dari kata ini?\n\nいくつ\n\nPilih arti bahasa Indonesia yang benar.",o:["Selalu","Oleh Karena Itu","Berapa Buah?","Berapa Lama?"],a:2,p:"いくつ = Berapa Buah? (Bab 11)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSelalu\n\nPilih bahasa Jepang yang benar.",o:["だから","いつも","どのくらい","みかん"],a:1,p:"Selalu = いつも (Bab 11)",t:20},
+{q:"Apa arti dari kata ini?\n\nだから\n\nPilih arti bahasa Indonesia yang benar.",o:["Oleh Karena Itu","Berapa Lama?","Jeruk","Sebentar Lagi"],a:0,p:"だから = Oleh Karena Itu (Bab 11)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBerapa Lama?\n\nPilih bahasa Jepang yang benar.",o:["みかん","もうすぐ","犬(いぬ)","どのくらい"],a:3,p:"Berapa Lama? = どのくらい (Bab 11)",t:20},
+{q:"Apa arti dari kata ini?\n\nみかん\n\nPilih arti bahasa Indonesia yang benar.",o:["Sebentar Lagi","Jeruk","Anjing","Kaos Kaki"],a:1,p:"みかん = Jeruk (Bab 11)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPesta Pernikahan\n\nPilih bahasa Jepang yang benar.",o:["調味料(ちょうみりょう)","結婚式(けっこんしき)","ホテル","ラブストーリー"],a:1,p:"Pesta Pernikahan = 結婚式(けっこんしき) (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\n調味料(ちょうみりょう)\n\nPilih arti bahasa Indonesia yang benar.",o:["Hotel","Cerita Cinta","Bumbu Masakan","Anggur Putih"],a:2,p:"調味料 = Bumbu Masakan (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nHotel\n\nPilih bahasa Jepang yang benar.",o:["ホテル","ラブストーリー","ワイン","ずっと"],a:0,p:"Hotel = ホテル (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\nラブストーリー\n\nPilih arti bahasa Indonesia yang benar.",o:["Anggur Putih","Jauh Lebih","Cerita Cinta","Yang Mana"],a:2,p:"ラブストーリー = Cerita Cinta (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nAnggur Putih (Minuman)\n\nPilih bahasa Jepang yang benar.",o:["ずっと","どちら","ワイン","雨(あめ)"],a:2,p:"Anggur Putih = ワイン (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\nずっと\n\nPilih arti bahasa Indonesia yang benar.",o:["Jauh Lebih / Terus-menerus","Yang Mana","Hujan","Buah Kesemek"],a:0,p:"ずっと = Jauh Lebih / Terus-menerus (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nYang Mana\n\nPilih bahasa Jepang yang benar.",o:["どちら","雨(あめ)","柿(かき)","梨(なし)"],a:0,p:"Yang Mana = どちら (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\n雨(あめ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Buah Kesemek","Buah Pir","Hujan","Muda"],a:2,p:"雨(あめ) = Hujan (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBuah Kesemek\n\nPilih bahasa Jepang yang benar.",o:["柿(かき)","梨(なし)","若い(わかい)","早い(はやい)"],a:0,p:"Buah Kesemek = 柿(かき) (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\n梨(なし)\n\nPilih arti bahasa Indonesia yang benar.",o:["Buah Pir","Muda","Cepat","Berawan"],a:0,p:"梨(なし) = Buah Pir (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMuda\n\nPilih bahasa Jepang yang benar.",o:["早い(はやい)","曇り(くもり)","お祭り(おまつり)","若い(わかい)"],a:3,p:"Muda = 若い(わかい) (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\n早い(はやい)\n\nPilih arti bahasa Indonesia yang benar.",o:["Berawan","Cepat","Perayaan","Kembang Api"],a:1,p:"早い(はやい) = Cepat (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBerawan / Mendung\n\nPilih bahasa Jepang yang benar.",o:["お祭り(おまつり)","花火(はなび)","曇り(くもり)","花見(はなみ)"],a:2,p:"Berawan = 曇り(くもり) (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\nお祭り(おまつり)\n\nPilih arti bahasa Indonesia yang benar.",o:["Kembang Api","Melihat Bunga Sakura","Musim","Perayaan / Festival"],a:3,p:"お祭り = Perayaan / Festival (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKembang Api\n\nPilih bahasa Jepang yang benar.",o:["花見(はなみ)","花火(はなび)","季節(きせつ)","景色(けしき)"],a:1,p:"Kembang Api = 花火(はなび) (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\n花見(はなみ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Melihat Bunga Sakura","Musim","Pemandangan","Pohon Momiji"],a:0,p:"花見(はなみ) = Melihat Bunga Sakura (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMusim\n\nPilih bahasa Jepang yang benar.",o:["景色(けしき)","紅葉(もみじ)","切符(きっぷ)","季節(きせつ)"],a:3,p:"Musim = 季節(きせつ) (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\n景色(けしき)\n\nPilih arti bahasa Indonesia yang benar.",o:["Pohon Momiji","Karcis","Pemandangan","Praktis"],a:2,p:"景色(けしき) = Pemandangan (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPohon Momiji\n\nPilih bahasa Jepang yang benar.",o:["紅葉(もみじ)","切符(きっぷ)","便利(べんり)","野球(やきゅう)"],a:0,p:"Pohon Momiji = 紅葉(もみじ) (Bab 12)",t:20},
+{q:"Apa arti dari kata ini?\n\n切符(きっぷ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Praktis","Karcis","Baseball","Pesta Pernikahan"],a:1,p:"切符(きっぷ) = Karcis (Bab 12)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSepatu Olahraga\n\nPilih bahasa Jepang yang benar.",o:["スポーツクラブ","タイプ","スニーカー","どこか"],a:2,p:"Sepatu Olahraga = スニーカー (Bab 13)",t:20},
+{q:"Apa arti dari kata ini?\n\nスポーツクラブ\n\nPilih arti bahasa Indonesia yang benar.",o:["Tipe","Suatu Tempat","Kelinci","Klub Olahraga"],a:3,p:"スポーツクラブ = Klub Olahraga (Bab 13)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nTipe\n\nPilih bahasa Jepang yang benar.",o:["タイプ","どこか","兎(うさぎ)","何か(なにか)"],a:0,p:"Tipe = タイプ (Bab 13)",t:20},
+{q:"Apa arti dari kata ini?\n\nどこか\n\nPilih arti bahasa Indonesia yang benar.",o:["Kelinci","Suatu Tempat","Sesuatu","Gaji"],a:1,p:"どこか = Suatu Tempat (Bab 13)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKelinci\n\nPilih bahasa Jepang yang benar.",o:["何か(なにか)","給料(きゅうりょう)","兎(うさぎ)","溶接(ようせつ)"],a:2,p:"Kelinci = 兎(うさぎ) (Bab 13)",t:20},
+{q:"Apa arti dari kata ini?\n\n何か(なにか)\n\nPilih arti bahasa Indonesia yang benar.",o:["Gaji","Pengelasan","Ingin","Sesuatu (Benda)"],a:3,p:"何か = Sesuatu (Bab 13)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nGaji / Upah\n\nPilih bahasa Jepang yang benar.",o:["給料(きゅうりょう)","溶接(ようせつ)","欲しい(ほしい)","迎えます(むかえます)"],a:0,p:"Gaji = 給料(きゅうりょう) (Bab 13)",t:20},
+{q:"Apa arti dari kata ini?\n\n溶接(ようせつ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Pengelasan","Ingin","Menjemput","Lelah"],a:0,p:"溶接 = Pengelasan (Bab 13)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nIngin\n\nPilih bahasa Jepang yang benar.",o:["迎えます(むかえます)","欲しい(ほしい)","疲れます(つかれます)","返します(かえします)"],a:1,p:"Ingin = 欲しい(ほしい) (Bab 13)",t:20},
+{q:"Apa arti dari kata ini?\n\n迎えます(むかえます)\n\nPilih arti bahasa Indonesia yang benar.",o:["Lelah","Mengembalikan","Menjemput","Olahraga"],a:2,p:"迎えます = Menjemput (Bab 13) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nLelah / Capek\n\nPilih bahasa Jepang yang benar.",o:["返します(かえします)","疲れます(つかれます)","運動します(うんどうします)","合格します(ごうかくします)"],a:1,p:"Lelah = 疲れます (Bab 13) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n返します(かえします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Olahraga","Lulus Ujian","Mengembalikan","Menabung"],a:2,p:"返します = Mengembalikan (Bab 13) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nOlahraga\n\nPilih bahasa Jepang yang benar.",o:["合格します(ごうかくします)","貯金します(ちょきんします)","運動します(うんどうします)","登録します(とうろくします)"],a:2,p:"Olahraga = 運動します (Bab 13) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n合格します(ごうかくします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Menabung","Mendaftar","Lulus Ujian","Sepatu Olahraga"],a:2,p:"合格します = Lulus Ujian (Bab 13) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMenabung\n\nPilih bahasa Jepang yang benar.",o:["貯金します(ちょきんします)","登録します(とうろくします)","スニーカー","スポーツクラブ"],a:0,p:"Menabung = 貯金します (Bab 13) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n登録します(とうろくします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Sepatu Olahraga","Mendaftar","Klub Olahraga","Tipe"],a:1,p:"登録します = Mendaftar (Bab 13) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSuatu Tempat\n\nPilih bahasa Jepang yang benar.",o:["兎(うさぎ)","どこか","何か(なにか)","給料(きゅうりょう)"],a:1,p:"Suatu Tempat = どこか (Bab 13)",t:20},
+{q:"Apa arti dari kata ini?\n\n兎(うさぎ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Sesuatu","Gaji","Pengelasan","Kelinci"],a:3,p:"兎 = Kelinci (Bab 13)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPengelasan\n\nPilih bahasa Jepang yang benar.",o:["溶接(ようせつ)","欲しい(ほしい)","迎えます(むかえます)","疲れます(つかれます)"],a:0,p:"Pengelasan = 溶接(ようせつ) (Bab 13)",t:20},
+{q:"Apa arti dari kata ini?\n\n欲しい(ほしい)\n\nPilih arti bahasa Indonesia yang benar.",o:["Menjemput","Ingin","Lelah","Mengembalikan"],a:1,p:"欲しい = Ingin (Bab 13)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nAnak Laki-laki (Sendiri)\n\nPilih bahasa Jepang yang benar.",o:["地図(ちず)","朝礼(ちょうれい)","息子(むすこ)","納期(のうき)"],a:2,p:"Anak Laki-laki = 息子(むすこ) (Bab 14)",t:20},
+{q:"Apa arti dari kata ini?\n\n地図(ちず)\n\nPilih arti bahasa Indonesia yang benar.",o:["Apel Pagi","Batas Waktu","Peta","Cukup"],a:2,p:"地図 = Peta (Bab 14)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nApel Pagi\n\nPilih bahasa Jepang yang benar.",o:["朝礼(ちょうれい)","納期(のうき)","結構です(けっこうです)","医務室(いむしつ)"],a:0,p:"Apel Pagi = 朝礼(ちょうれい) (Bab 14)",t:20},
+{q:"Apa arti dari kata ini?\n\n納期(のうき)\n\nPilih arti bahasa Indonesia yang benar.",o:["Batas Waktu","Cukup","Klinik","Kafe"],a:0,p:"納期 = Batas Waktu (Bab 14)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nCukup\n\nPilih bahasa Jepang yang benar.",o:["医務室(いむしつ)","結構です(けっこうです)","喫茶店(きっさてん)","救急車(きゅうきゅうしゃ)"],a:1,p:"Cukup = 結構です (Bab 14)",t:20},
+{q:"Apa arti dari kata ini?\n\n医務室(いむしつ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Kafe","Mobil Ambulan","Pakaian Kerja","Klinik"],a:3,p:"医務室 = Klinik (Bab 14)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKafe / Kedai Kopi\n\nPilih bahasa Jepang yang benar.",o:["救急車(きゅうきゅうしゃ)","喫茶店(きっさてん)","作業服(さぎょうふく)","駐輪場(ちゅうりんじょう)"],a:1,p:"Kafe = 喫茶店(きっさてん) (Bab 14)",t:20},
+{q:"Apa arti dari kata ini?\n\n救急車(きゅうきゅうしゃ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Pakaian Kerja","Tempat Parkir Sepeda","Mobil Ambulan","Cara Penggunaan"],a:2,p:"救急車 = Mobil Ambulan (Bab 14)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPakaian Kerja\n\nPilih bahasa Jepang yang benar.",o:["駐輪場(ちゅうりんじょう)","使い方(つかいかた)","作業服(さぎょうふく)","覚えます(おぼえます)"],a:2,p:"Pakaian Kerja = 作業服(さぎょうふく) (Bab 14)",t:20},
+{q:"Apa arti dari kata ini?\n\n駐輪場(ちゅうりんじょう)\n\nPilih arti bahasa Indonesia yang benar.",o:["Tempat Parkir Sepeda","Cara Penggunaan","Mengingat","Berkata"],a:0,p:"駐輪場 = Tempat Parkir Sepeda (Bab 14)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nCara Penggunaan\n\nPilih bahasa Jepang yang benar.",o:["覚えます(おぼえます)","使い方(つかいかた)","言います(いいます)","呼びます(よびます)"],a:1,p:"Cara Penggunaan = 使い方(つかいかた) (Bab 14)",t:20},
+{q:"Apa arti dari kata ini?\n\n降ります(ふります)\n\nPilih arti bahasa Indonesia yang benar.",o:["Membawa","Turun (Hujan/Salju)","Menunggu","Berbicara"],a:1,p:"降ります = Turun (Hujan/Salju) (Bab 14) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMembawa\n\nPilih bahasa Jepang yang benar.",o:["待ちます(まちます)","話します(はなします)","持ちます(もちます)","曲がります(まがります)"],a:2,p:"Membawa = 持ちます (Bab 14) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n曲がります(まがります)\n\nPilih arti bahasa Indonesia yang benar.",o:["Berbelok","Membantu","Menjelaskan","Bersungguh-sungguh"],a:0,p:"曲がります = Berbelok (Bab 14) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMembantu\n\nPilih bahasa Jepang yang benar.",o:["説明します(しつめいします)","一生懸命(いっしょうけんめい)","エアコン","手伝います(てつだいます)"],a:3,p:"Membantu = 手伝います (Bab 14) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n説明します(しつめいします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Bersungguh-sungguh","AC","Menjelaskan / Menerangkan","Bermain Ski"],a:2,p:"説明します = Menjelaskan (Bab 14) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nAC\n\nPilih bahasa Jepang yang benar.",o:["スキーします","エアコン","スケートします","パスポート"],a:1,p:"AC = エアコン (Bab 14)",t:20},
+{q:"Apa arti dari kata ini?\n\nプール\n\nPilih arti bahasa Indonesia yang benar.",o:["Kolam Renang","Ruang Locker","Rancang Bangunan","Perlahan-lahan"],a:0,p:"プール = Kolam Renang (Bab 14)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nGaram\n\nPilih bahasa Jepang yang benar.",o:["角(かど)","塩(しお)","隅(すみ)","妻(つま)"],a:1,p:"Garam = 塩(しお) (Bab 14)",t:20},
+{q:"Apa arti dari kata ini?\n\n奥さん(おくさん)\n\nPilih arti bahasa Indonesia yang benar.",o:["Bandara","Masa Depan","Istri (Orang Lain)","Anak Laki-laki"],a:2,p:"奥さん = Istri (Orang Lain) (Bab 14)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nDuluan\n\nPilih bahasa Jepang yang benar.",o:["後で(あとで)","先(さき)","細い(ほそい)","太い(ふとい)"],a:1,p:"Duluan = 先(さき) (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n後で(あとで)\n\nPilih arti bahasa Indonesia yang benar.",o:["Nanti (Setelah)","Kurus","Gemuk","Panjang"],a:0,p:"後で = Nanti (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSebelah Kanan\n\nPilih bahasa Jepang yang benar.",o:["右側(みぎがわ)","左側(ひだりがわ)","荷物(にもつ)","外国(がいこく)"],a:0,p:"Sebelah Kanan = 右側(みぎがわ) (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n左側(ひだりがわ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Barang Bawaan","Luar Negeri","Sebelah Kiri","Peraturan"],a:2,p:"左側 = Sebelah Kiri (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBarang Bawaan\n\nPilih bahasa Jepang yang benar.",o:["外国(がいこく)","規則(きそく)","荷物(にもつ)","時間(じかん)"],a:2,p:"Barang Bawaan = 荷物(にもつ) (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n外国(がいこく)\n\nPilih arti bahasa Indonesia yang benar.",o:["Luar Negeri","Peraturan","Waktu","Bertanya"],a:0,p:"外国 = Luar Negeri (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPeraturan\n\nPilih bahasa Jepang yang benar.",o:["時間(じかん)","規則(きそく)","質問(しつもん)","手袋(てぶくろ)"],a:1,p:"Peraturan = 規則(きそく) (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n時間(じかん)\n\nPilih arti bahasa Indonesia yang benar.",o:["Bertanya","Sarung Tangan","Waktu","Alamat"],a:2,p:"時間 = Waktu (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBertanya\n\nPilih bahasa Jepang yang benar.",o:["手袋(てぶくろ)","住所(じゅうしょ)","質問(しつもん)","出口(でぐち)"],a:2,p:"Bertanya = 質問(しつもん) (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n手袋(てぶくろ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Sarung Tangan","Alamat","Pintu Keluar","Banyak (Orang)"],a:0,p:"手袋 = Sarung Tangan (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nAlamat\n\nPilih bahasa Jepang yang benar.",o:["出口(でぐち)","住所(じゅうしょ)","大勢(おおぜい)","大変(たいへん)"],a:1,p:"Alamat = 住所(じゅうしょ) (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n出口(でぐち)\n\nPilih arti bahasa Indonesia yang benar.",o:["Banyak (Orang)","Berat / Repot","Pintu Keluar","Ketua Regu"],a:2,p:"出口 = Pintu Keluar (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBanyak (Orang)\n\nPilih bahasa Jepang yang benar.",o:["大変(たいへん)","班長(はんちょう)","大勢(おおぜい)","高校生(こうこうせい)"],a:2,p:"Banyak (Orang) = 大勢(おおぜい) (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n大変(たいへん)\n\nPilih arti bahasa Indonesia yang benar.",o:["Berat / Repot","Ketua Regu","Siswa SMA","SD"],a:0,p:"大変 = Berat / Repot (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKetua Regu\n\nPilih bahasa Jepang yang benar.",o:["高校生(こうこうせい)","班長(はんちょう)","小学校(しょうがっこう)","説明書(せつめいしょ)"],a:1,p:"Ketua Regu = 班長(はんちょう) (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n高校生(こうこうせい)\n\nPilih arti bahasa Indonesia yang benar.",o:["SD","SMP","Siswa SMA","Gedung Kesenian"],a:2,p:"高校生 = Siswa SMA (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSD (Sekolah Dasar)\n\nPilih bahasa Jepang yang benar.",o:["説明書(せつめいしょ)","入り口(いりぐち)","小学校(しょうがっこう)","中学校(ちゅうがっこう)"],a:2,p:"SD = 小学校 (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n説明書(せつめいしょ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Buku Panduan","Pintu Masuk","SMP","Gedung Kesenian"],a:0,p:"説明書 = Buku Panduan (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPintu Masuk\n\nPilih bahasa Jepang yang benar.",o:["中学校(ちゅうがっこう)","入り口(いりぐち)","美術館(びじゅつかん)","色々な(いろいろな)"],a:1,p:"Pintu Masuk = 入り口(いりぐち) (Bab 15)",t:20},
+{q:"Apa arti dari kata ini?\n\n中学校(ちゅうがっこう)\n\nPilih arti bahasa Indonesia yang benar.",o:["Gedung Kesenian","Bermacam-macam","SMP","Misalnya"],a:2,p:"中学校 = SMP (Bab 15)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMicrophone\n\nPilih bahasa Jepang yang benar.",o:["お風呂(おふろ)","マイク","顔(かお)","鏡(かがみ)"],a:1,p:"Microphone = マイク (Bab 16)",t:20},
+{q:"Apa arti dari kata ini?\n\nお風呂(おふろ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Bak Berendam","Muka","Cermin","Warna"],a:0,p:"お風呂 = Bak Berendam (Bab 16)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKumis / Jenggot\n\nPilih bahasa Jepang yang benar.",o:["目(め)","髭(ひげ)","狭い(せまい)","眼鏡(めがね)をかけます"],a:1,p:"Kumis = 髭(ひげ) (Bab 16)",t:20},
+{q:"Apa arti dari kata ini?\n\n目(め)\n\nPilih arti bahasa Indonesia yang benar.",o:["Sempit","Memakai Kacamata","Mata","Bahaya"],a:2,p:"目 = Mata (Bab 16)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMemakai (Kacamata)\n\nPilih bahasa Jepang yang benar.",o:["危険(きけん)","子供(こども)","眼鏡(めがね)をかけます","丈夫(じょうぶ)"],a:2,p:"Memakai Kacamata = 眼鏡をかけます (Bab 16) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n子供(こども)\n\nPilih arti bahasa Indonesia yang benar.",o:["Anak-anak","Kuat","Boneka","Peralatan"],a:0,p:"子供 = Anak-anak (Bab 16)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKuat / Awet\n\nPilih bahasa Jepang yang benar.",o:["人形(にんぎょう)","丈夫(じょうぶ)","道具(どうぐ)","病気(びょうき)"],a:1,p:"Kuat = 丈夫(じょうぶ) (Bab 16)",t:20},
+{q:"Apa arti dari kata ini?\n\n人形(にんぎょう)\n\nPilih arti bahasa Indonesia yang benar.",o:["Peralatan","Sakit","Boneka","Tidak Praktis"],a:2,p:"人形 = Boneka (Bab 16)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPeralatan\n\nPilih bahasa Jepang yang benar.",o:["病気(びょうき)","不便(ふべん)","道具(どうぐ)","弁当(べんとう)"],a:2,p:"Peralatan = 道具(どうぐ) (Bab 16)",t:20},
+{q:"Apa arti dari kata ini?\n\n病気(びょうき)\n\nPilih arti bahasa Indonesia yang benar.",o:["Sakit","Tidak Praktis","Bekal Makanan","Pandai"],a:0,p:"病気 = Sakit (Bab 16)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nTidak Praktis (Ribet)\n\nPilih bahasa Jepang yang benar.",o:["弁当(べんとう)","不便(ふべん)","頭がいい(あたまがいいです)","開きます(ひらきます)"],a:1,p:"Tidak Praktis = 不便(ふべん) (Bab 16)",t:20},
+{q:"Apa arti dari kata ini?\n\n弁当(べんとう)\n\nPilih arti bahasa Indonesia yang benar.",o:["Pandai","Membuka (Buku)","Bekal Makanan","Mengunci"],a:2,p:"弁当 = Bekal Makanan (Bab 16)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPandai / Pintar\n\nPilih bahasa Jepang yang benar.",o:["開きます(ひらきます)","鍵をかけます(かぎをかけます)","頭がいい(あたまがいいです)","降ります(おります)"],a:2,p:"Pandai = 頭がいい (Bab 16)",t:20},
+{q:"Apa arti dari kata ini?\n\n開きます(ひらきます)\n\nPilih arti bahasa Indonesia yang benar.",o:["Membuka (Buku)","Mengunci","Turun (Kendaraan)","Mengangkat"],a:0,p:"開きます = Membuka (Buku) (Bab 16) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMengunci\n\nPilih bahasa Jepang yang benar.",o:["降ります(おります)","鍵をかけます(かぎをかけます)","上げます(あげます)","乗ります(のります)"],a:1,p:"Mengunci = 鍵をかけます (Bab 16) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n降ります(おります)\n\nPilih arti bahasa Indonesia yang benar.",o:["Mengangkat","Naik","Turun (Kendaraan)","Mencuci"],a:2,p:"降ります = Turun (Kendaraan) (Bab 16) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMengangkat / Menaikan\n\nPilih bahasa Jepang yang benar.",o:["乗ります(のります)","洗います(あらいます)","上げます(あげます)","直します(なおします)"],a:2,p:"Mengangkat = 上げます (Bab 16) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n直します(なおします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Memperbaiki","Mencukur","Menyeberang","Menggosok"],a:0,p:"直します = Memperbaiki (Bab 16) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMencukur (Jenggot)\n\nPilih bahasa Jepang yang benar.",o:["渡ります(わたります)","剃ります(そります)","磨きます(みがきます)","浴びます(あびます)"],a:1,p:"Mencukur = 剃ります (Bab 16) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n渡ります(わたります)\n\nPilih arti bahasa Indonesia yang benar.",o:["Menggosok","Mandi","Menyeberang","Menelepon"],a:2,p:"渡ります = Menyeberang (Bab 16) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKotak Pensil\n\nPilih bahasa Jepang yang benar.",o:["しまいます","ペンケース","なります","ボタン"],a:1,p:"Kotak Pensil = ペンケース (Bab 17)",t:20},
+{q:"Apa arti dari kata ini?\n\n他の(ほかの)\n\nPilih arti bahasa Indonesia yang benar.",o:["Yang Lain","Apapun","Berbahaya","Dilarang Merokok"],a:0,p:"他の = Yang Lain (Bab 17)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nApapun / Apasaja\n\nPilih bahasa Jepang yang benar.",o:["危ない(あぶない)","何でも(なにでも)","禁煙(きんえん)","禁止(きんし)"],a:1,p:"Apapun = 何でも(なにでも) (Bab 17)",t:20},
+{q:"Apa arti dari kata ini?\n\n自分(じぶん)\n\nPilih arti bahasa Indonesia yang benar.",o:["Lampu Lalu Lintas","Diri Sendiri","Perangko","Penting"],a:1,p:"自分 = Diri Sendiri (Bab 17)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nLampu Lalu Lintas\n\nPilih bahasa Jepang yang benar.",o:["切手(きって)","大切(たいせつ)","信号(しんごう)","日記(にっき)"],a:2,p:"Lampu Lalu Lintas = 信号(しんごう) (Bab 17)",t:20},
+{q:"Apa arti dari kata ini?\n\n切手(きって)\n\nPilih arti bahasa Indonesia yang benar.",o:["Perangko","Penting","Buku Harian","Urutan Nomor"],a:0,p:"切手 = Perangko (Bab 17)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nUrutan Nomor\n\nPilih bahasa Jepang yang benar.",o:["保護帽(ほごぼう)","番号順(ばんごうじゅん)","火気厳禁(かきげんきん)","解答用紙(かいとうようし)"],a:1,p:"Urutan Nomor = 番号順(ばんごうじゅん) (Bab 17)",t:20},
+{q:"Apa arti dari kata ini?\n\n保護帽(ほごぼう)\n\nPilih arti bahasa Indonesia yang benar.",o:["Larangan Api","Lembar Jawaban","Pelindung Kepala","Nomor Telepon"],a:2,p:"保護帽 = Pelindung Kepala (Bab 17)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nLarangan Menyalakan Api\n\nPilih bahasa Jepang yang benar.",o:["解答用紙(かいとうようし)","電話番号(でんわばんごう)","火気厳禁(かきげんきん)","身分証明書(みぶんしょうめいしょ)"],a:2,p:"Larangan Api = 火気厳禁 (Bab 17)",t:20},
+{q:"Apa arti dari kata ini?\n\n解答用紙(かいとうようし)\n\nPilih arti bahasa Indonesia yang benar.",o:["Lembar Jawaban","Nomor Telepon","KTP","Dilarang Masuk"],a:0,p:"解答用紙 = Lembar Jawaban (Bab 17)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nNomor Telepon\n\nPilih bahasa Jepang yang benar.",o:["身分証明書(みぶんしょうめいしょ)","電話番号(でんわばんごう)","立ち入り禁止(たちいりきんし)","汚します(よごします)"],a:1,p:"Nomor Telepon = 電話番号(でんわばんごう) (Bab 17)",t:20},
+{q:"Apa arti dari kata ini?\n\n身分証明書(みぶんしょうめいしょ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Dilarang Masuk","Mengotori","KTP","Memperlihatkan"],a:2,p:"身分証明書 = KTP (Bab 17)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nDilarang Masuk\n\nPilih bahasa Jepang yang benar.",o:["汚します(よごします)","見せます(みせます)","立ち入り禁止(たちいりきんし)","作ります(つくります)"],a:2,p:"Dilarang Masuk = 立ち入り禁止 (Bab 17)",t:20},
+{q:"Apa arti dari kata ini?\n\n汚します(よごします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Mengotori / Kotor","Memperlihatkan","Membuat","Mentaati"],a:0,p:"汚します = Mengotori (Bab 17) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMemperlihatkan\n\nPilih bahasa Jepang yang benar.",o:["作ります(つくります)","見せます(みせます)","守ります(まもります)","走ります(はしります)"],a:1,p:"Memperlihatkan = 見せます (Bab 17) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n脱ぎます(ぬぎます)\n\nPilih arti bahasa Indonesia yang benar.",o:["Menyerahkan","Melepas Pakaian","Memakai Topi","Membayar"],a:1,p:"脱ぎます = Melepas Pakaian (Bab 17) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nMenyerahkan\n\nPilih bahasa Jepang yang benar.",o:["被ります(かぶります)","払います(はらいます)","渡します(わたします)","忘れます(わすれます)"],a:2,p:"Menyerahkan = 渡します (Bab 17) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n被ります(かぶります)\n\nPilih arti bahasa Indonesia yang benar.",o:["Memakai (Topi)","Membayar","Lupa","Berdiri"],a:0,p:"被ります = Memakai (Topi) (Bab 17) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBerhenti\n\nPilih bahasa Jepang yang benar.",o:["残業します(ざんぎょうします)","止まります(とまります)","心配します(しんぱいします)","体操します(たいそうします)"],a:1,p:"Berhenti = 止まります (Bab 17) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n残業します(ざんぎょうします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Khawatir","Senam","Lembur","Menghubungi"],a:2,p:"残業します = Lembur (Bab 17) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKeberangkatan\n\nPilih bahasa Jepang yang benar.",o:["成績(せいせき)","大会(たいかい)","出発(しゅっぱつ)","運動会(うんどうかい)"],a:2,p:"Keberangkatan = 出発(しゅっぱつ) (Bab 18)",t:20},
+{q:"Apa arti dari kata ini?\n\n成績(せいせき)\n\nPilih arti bahasa Indonesia yang benar.",o:["Turnamen","Pertandingan Olahraga","Hasil / Nilai","Bermain Musik"],a:2,p:"成績 = Hasil / Nilai (Bab 18)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nTurnamen / Pertandingan\n\nPilih bahasa Jepang yang benar.",o:["大会(たいかい)","運動会(うんどうかい)","引きます(ひきます)","泳ぎます(およぎます)"],a:0,p:"Turnamen = 大会(たいかい) (Bab 18)",t:20},
+{q:"Apa arti dari kata ini?\n\n運動会(うんどうかい)\n\nPilih arti bahasa Indonesia yang benar.",o:["Bermain Musik","Pertandingan Olahraga","Berenang","Berfikir"],a:1,p:"運動会 = Pertandingan Olahraga (Bab 18)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nGas\n\nPilih bahasa Jepang yang benar.",o:["ギター","ノックします","ガス","ピンポン"],a:2,p:"Gas = ガス (Bab 18)",t:20},
+{q:"Apa arti dari kata ini?\n\nギター\n\nPilih arti bahasa Indonesia yang benar.",o:["Gitar","Mengetuk","Pingpong","Bowling"],a:0,p:"ギター = Gitar (Bab 18)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBowling\n\nPilih bahasa Jepang yang benar.",o:["ちゃんと","ボーリング","もとせん","釣り(つり)"],a:1,p:"Bowling = ボーリング (Bab 18)",t:20},
+{q:"Apa arti dari kata ini?\n\nちゃんと\n\nPilih arti bahasa Indonesia yang benar.",o:["Kran Utama","Pancing","Dengan Baik / Teliti","Pasti"],a:2,p:"ちゃんと = Dengan Baik / Teliti (Bab 18)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKran Utama\n\nPilih bahasa Jepang yang benar.",o:["釣り(つり)","必ず(かならず)","もとせん","燃えないゴミ(もえないゴミ)"],a:2,p:"Kran Utama = もとせん (Bab 18)",t:20},
+{q:"Apa arti dari kata ini?\n\n釣り(つり)\n\nPilih arti bahasa Indonesia yang benar.",o:["Pancing","Pasti","Sampah Tidak Bisa Dibakar","Sampah Bisa Dibakar"],a:0,p:"釣り = Pancing (Bab 18)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nPasti / Harus\n\nPilih bahasa Jepang yang benar.",o:["燃えないゴミ(もえないゴミ)","必ず(かならず)","燃えるゴミ(もえるゴミ)","帰国(きこく)"],a:1,p:"Pasti = 必ず(かならず) (Bab 18)",t:20},
+{q:"Apa arti dari kata ini?\n\n燃えないゴミ(もえないゴミ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Sampah Bisa Dibakar","Sampah Tidak Bisa Dibakar","Pulang ke Tanah Air","Prosedur"],a:1,p:"燃えないゴミ = Sampah Tidak Bisa Dibakar (Bab 18)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSampah Bisa Dibakar\n\nPilih bahasa Jepang yang benar.",o:["帰国(きこく)","手順(てじゅん)","燃えるゴミ(もえるゴミ)","趣味(しゅみ)"],a:2,p:"Sampah Bisa Dibakar = 燃えるゴミ (Bab 18)",t:20},
+{q:"Apa arti dari kata ini?\n\n帰国(きこく)\n\nPilih arti bahasa Indonesia yang benar.",o:["Pulang ke Tanah Air","Prosedur","Hobi","Keberangkatan"],a:0,p:"帰国 = Pulang ke Tanah Air (Bab 18)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nProsedur / Urutan\n\nPilih bahasa Jepang yang benar.",o:["趣味(しゅみ)","手順(てじゅん)","出発(しゅっぱつ)","成績(せいせき)"],a:1,p:"Prosedur = 手順(てじゅん) (Bab 18)",t:20},
+{q:"Apa arti dari kata ini?\n\n趣味(しゅみ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Keberangkatan","Hasil","Hobi","Turnamen"],a:2,p:"趣味 = Hobi (Bab 18)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBermain Musik\n\nPilih bahasa Jepang yang benar.",o:["泳ぎます(およぎます)","考えます(かんがえます)","引きます(ひきます)","受けます(うけます)"],a:2,p:"Bermain Musik = 引きます (Bab 18) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n泳ぎます(およぎます)\n\nPilih arti bahasa Indonesia yang benar.",o:["Berenang","Berfikir","Mengikuti","Jadi / Bisa"],a:0,p:"泳ぎます = Berenang (Bab 18) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBerfikir / Mengira\n\nPilih bahasa Jepang yang benar.",o:["受けます(うけます)","考えます(かんがえます)","出来ます(できます)","挨拶します(あいさつします)"],a:1,p:"Berfikir = 考えます (Bab 18) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n点検します(てんけんします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Membongkar","Memeriksa / Mengecek","Memberi Salam","Bermain Musik"],a:1,p:"点検します = Memeriksa (Bab 18) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKecelakaan\n\nPilih bahasa Jepang yang benar.",o:["台風(たいふう)","事故(じこ)","地震（じしん）","着物(きもの)"],a:1,p:"Kecelakaan = 事故(じこ) (Bab 19)",t:20},
+{q:"Apa arti dari kata ini?\n\n台風(たいふう)\n\nPilih arti bahasa Indonesia yang benar.",o:["Angin Topan","Gempa Bumi","Pakaian Khas Jepang","Cuaca"],a:0,p:"台風 = Angin Topan (Bab 19)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nGempa Bumi\n\nPilih bahasa Jepang yang benar.",o:["着物(きもの)","地震（じしん）","天気(てんき)","夏休み(なつやすみ)"],a:1,p:"Gempa Bumi = 地震 (Bab 19)",t:20},
+{q:"Apa arti dari kata ini?\n\n着物(きもの)\n\nPilih arti bahasa Indonesia yang benar.",o:["Cuaca","Libur Musim Panas","Pakaian Khas Jepang","Meninggal Dunia"],a:2,p:"着物 = Pakaian Khas Jepang (Bab 19)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nCuaca\n\nPilih bahasa Jepang yang benar.",o:["夏休み(なつやすみ)","死にます(しにます)","天気(てんき)","焼けます(やけます)"],a:2,p:"Cuaca = 天気(てんき) (Bab 19)",t:20},
+{q:"Apa arti dari kata ini?\n\n夏休み(なつやすみ)\n\nPilih arti bahasa Indonesia yang benar.",o:["Libur Musim Panas","Meninggal Dunia","Terbakar","Mendaki"],a:0,p:"夏休み = Libur Musim Panas (Bab 19)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKeluar Dari Rumah Sakit\n\nPilih bahasa Jepang yang benar.",o:["入院します(にゅういんします)","退院します(たいいんします)","落とします(おとします)","喉が渇きます(のどがかわきます)"],a:1,p:"Keluar RS = 退院します (Bab 19) - ますけい",t:20},
+{q:"Apa arti dari kata ini?\n\n入院します(にゅういんします)\n\nPilih arti bahasa Indonesia yang benar.",o:["Menjatuhkan","Masuk Rumah Sakit","Haus","Kenyang"],a:1,p:"入院します = Masuk Rumah Sakit (Bab 19) - ますけい",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nAlat Pemanas Ruangan\n\nPilih bahasa Jepang yang benar.",o:["テーブル","ディズニーランド","ストーブ","だんだん"],a:2,p:"Alat Pemanas = ストーブ (Bab 19)",t:20},
+{q:"Apa arti dari kata ini?\n\nテーブル\n\nPilih arti bahasa Indonesia yang benar.",o:["Meja Makan","Disneyland","Sedikit Demi Sedikit","Kenyang"],a:0,p:"テーブル = Meja Makan (Bab 19)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nDisneyland\n\nPilih bahasa Jepang yang benar.",o:["だんだん","ディズニーランド","お腹(おなか)がいっぱいです","お祖母さん(おばあさん)"],a:1,p:"Disneyland = ディズニーランド (Bab 19)",t:20},
+{q:"Apa arti dari kata ini?\n\nだんだん\n\nPilih arti bahasa Indonesia yang benar.",o:["Kenyang","Sedikit Demi Sedikit","Nenek","Laut"],a:1,p:"だんだん = Sedikit Demi Sedikit (Bab 19)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nKenyang\n\nPilih bahasa Jepang yang benar.",o:["お祖母さん(おばあさん)","海(うみ)","お腹(おなか)がいっぱいです","喉(のど)"],a:2,p:"Kenyang = お腹がいっぱいです (Bab 19)",t:20},
+{q:"Apa arti dari kata ini?\n\nお祖母さん(おばあさん)\n\nPilih arti bahasa Indonesia yang benar.",o:["Nenek (Orang Lain)","Laut","Tenggorokan","Salju"],a:0,p:"お祖母さん = Nenek (Bab 19)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nLaut\n\nPilih bahasa Jepang yang benar.",o:["喉(のど)","海(うみ)","雪(ゆき)","船(ふね)"],a:1,p:"Laut = 海(うみ) (Bab 19)",t:20},
+{q:"Apa arti dari kata ini?\n\n喉(のど)\n\nPilih arti bahasa Indonesia yang benar.",o:["Salju","Tenggorokan","Kapal Laut","Angin"],a:1,p:"喉 = Tenggorokan (Bab 19)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSalju\n\nPilih bahasa Jepang yang benar.",o:["船(ふね)","風(かぜ)","雪(ゆき)","木(き)"],a:2,p:"Salju = 雪(ゆき) (Bab 19)",t:20},
+{q:"Apa arti dari kata ini?\n\n船(ふね)\n\nPilih arti bahasa Indonesia yang benar.",o:["Kapal Laut","Angin","Pohon","Kebakaran"],a:0,p:"船 = Kapal Laut (Bab 19)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nAngin\n\nPilih bahasa Jepang yang benar.",o:["木(き)","風(かぜ)","火事(かじ)","昨夜(ゆうべ)"],a:1,p:"Angin = 風(かぜ) (Bab 19)",t:20},
+{q:"Apa arti dari kata ini?\n\n木(き)\n\nPilih arti bahasa Indonesia yang benar.",o:["Kebakaran","Tadi Malam","Pohon","Kecelakaan"],a:2,p:"木 = Pohon (Bab 19)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSuara Keras\n\nPilih bahasa Jepang yang benar.",o:["鉄板(てっぱん)","不満(ふまん)","大声(おおごえ)","防塵(ぼうじん)マスク"],a:2,p:"Suara Keras = 大声(おおごえ) (Bab 20)",t:20},
+{q:"Apa arti dari kata ini?\n\n鉄板(てっぱん)\n\nPilih arti bahasa Indonesia yang benar.",o:["Tidak Puas","Masker Pelindung","Plat Besi","Sepatu Pengaman"],a:2,p:"鉄板 = Plat Besi (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nTidak Puas\n\nPilih bahasa Jepang yang benar.",o:["不満(ふまん)","防塵(ぼうじん)マスク","安全靴(あんぜんくつ)","置き場(おきば)"],a:0,p:"Tidak Puas = 不満(ふまん) (Bab 20)",t:20},
+{q:"Apa arti dari kata ini?\n\n防塵(ぼうじん)マスク\n\nPilih arti bahasa Indonesia yang benar.",o:["Sepatu Pengaman","Masker Pelindung","Tempat Menyimpan Barang","Barang Cacat"],a:1,p:"防塵マスク = Masker Pelindung (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSepatu Pengaman\n\nPilih bahasa Jepang yang benar.",o:["置き場(おきば)","不良品(ふりょうひん)","安全靴(あんぜんくつ)","整理整頓(せいりせいとん)"],a:2,p:"Sepatu Pengaman = 安全靴 (Bab 20)",t:20},
+{q:"Apa arti dari kata ini?\n\n置き場(おきば)\n\nPilih arti bahasa Indonesia yang benar.",o:["Tempat Menyimpan Barang","Barang Cacat","Menyusun / Merapikan","Hati-hati Langkah"],a:0,p:"置き場 = Tempat Menyimpan Barang (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nBarang Cacat / Rusak\n\nPilih bahasa Jepang yang benar.",o:["整理整頓(せいりせいとん)","不良品(ふりょうひん)","足元注意(あしもとちゅうい)","駐輪禁止(ちゅうりんきんし)"],a:1,p:"Barang Cacat = 不良品(ふりょうひん) (Bab 20)",t:20},
+{q:"Apa arti dari kata ini?\n\n整理整頓(せいりせいとん)\n\nPilih arti bahasa Indonesia yang benar.",o:["Hati-hati Langkah","Menyusun / Merapikan","Dilarang Parkir Sepeda","Hati-hati Atas"],a:1,p:"整理整頓 = Menyusun / Merapikan (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nHati-hati Langkah\n\nPilih bahasa Jepang yang benar.",o:["駐輪禁止(ちゅうりんきんし)","頭上注意(ずじょうちゅうい)","足元注意(あしもとちゅうい)","指差し呼称励行(ゆびさしこしょうれいこう)"],a:2,p:"Hati-hati Langkah = 足元注意 (Bab 20)",t:20},
+{q:"Apa arti dari kata ini?\n\n駐輪禁止(ちゅうりんきんし)\n\nPilih arti bahasa Indonesia yang benar.",o:["Dilarang Parkir Sepeda","Hati-hati Atas","Penunjuk Dengan Jari","Menurunkan"],a:0,p:"駐輪禁止 = Dilarang Parkir Sepeda (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nHati-hati Sebelah Atas\n\nPilih bahasa Jepang yang benar.",o:["指差し呼称励行(ゆびさしこしょうれいこう)","頭上注意(ずじょうちゅうい)","下げます(さげます)","泣きます(なきます)"],a:1,p:"Hati-hati Atas = 頭上注意 (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\n指差し呼称励行(ゆびさしこしょうれいこう)\n\nPilih arti bahasa Indonesia yang benar.",o:["Menurunkan","Penunjuk Perintah Dengan Jari","Menangis","Meminta Maaf"],a:1,p:"指差し呼称励行 = Penunjuk Perintah Dengan Jari (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nSampah Serbuk Besi\n\nPilih bahasa Jepang yang benar.",o:["オイル","ストレス","てつくず","ドリル"],a:2,p:"Sampah Serbuk Besi = てつくず (Bab 20)",t:20},
+{q:"Apa arti dari kata ini?\n\nオイル\n\nPilih arti bahasa Indonesia yang benar.",o:["Oli / Pelumas","Stress","Mata Bor","Tuas"],a:0,p:"オイル = Oli / Pelumas (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nStress\n\nPilih bahasa Jepang yang benar.",o:["ドリル","ストレス","レバー","ちょっと"],a:1,p:"Stress = ストレス (Bab 20)",t:20},
+{q:"Apa arti dari kata ini?\n\nドリル\n\nPilih arti bahasa Indonesia yang benar.",o:["Tuas","Sebentar","Mata Bor","Lubang"],a:2,p:"ドリル = Mata Bor (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nTuas\n\nPilih bahasa Jepang yang benar.",o:["ちょっと","穴(あな)","レバー","鼻(はな)をかみます"],a:2,p:"Tuas = レバー (Bab 20)",t:20},
+{q:"Apa arti dari kata ini?\n\nちょっと\n\nPilih arti bahasa Indonesia yang benar.",o:["Sebentar / Sedikit","Lubang","Membuang Ingus","Jarak"],a:0,p:"ちょっと = Sebentar / Sedikit (Bab 20)",t:20},
+{q:"Apa bahasa Jepang dari kata ini?\n\nLubang\n\nPilih bahasa Jepang yang benar.",o:["鼻(はな)をかみます","穴(あな)","間隔(かんかく)","材料(ざいりょう)"],a:1,p:"Lubang = 穴(あな) (Bab 20)",t:20},
+{q:"Apa arti dari kata ini?\n\nJarak\n\nPilih arti bahasa Indonesia yang benar.",o:["Bahan Baku","Jarak","Urutan","Pajak"],a:1,p:"Jarak = 間隔(かんかく) (Bab 20)",t:20}
+];
+const EXAM_CONFIG={idManual:'',namaManual:''};
+function generateExamFingerprint(){const s=JSON.stringify(QUESTIONS.map(q=>({q:q.q,o:q.o,a:q.a})));let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h&h;}return 'UJIAN-'+Math.abs(h).toString(36).toUpperCase();}
+function getExamInfo(){const p=new URLSearchParams(window.location.search);const u=p.get('ujian'),n=p.get('nama');if(u)return{id:u.replace(/[^a-zA-Z0-9_\-]/g,''),nama:n||u,auto:false};if(EXAM_CONFIG.idManual)return{id:EXAM_CONFIG.idManual,nama:EXAM_CONFIG.namaManual||EXAM_CONFIG.idManual,auto:false};const f=generateExamFingerprint();return{id:f,nama:`Ujian ${f.replace('UJIAN-','')}`,auto:true};}
+let CURRENT_EXAM=getExamInfo();
+function updateSessionUI(){document.getElementById('session-id-display').textContent=CURRENT_SESSION;const b=document.querySelector('.session-box');if(b&&!document.getElementById('exam-info-display')){const d=document.createElement('div');d.id='exam-info-display';d.style.cssText='margin-top:10px;padding-top:10px;border-top:1px dashed #dde1ff;font-size:.85em;color:#555;';d.innerHTML=`📝 Ujian: <strong style="color:#667eea;">${CURRENT_EXAM.nama}</strong><br><span style="font-size:.9em;color:#888;">ID: <code>${CURRENT_EXAM.id}</code> ${CURRENT_EXAM.auto?'(otomatis dari soal)':'(manual)'}</span>`;b.appendChild(d);}}
+function copySessionLink(){const u=new URL(window.location.href);u.searchParams.set('sesi',CURRENT_SESSION);u.searchParams.set('ujian',CURRENT_EXAM.id);u.searchParams.set('nama',CURRENT_EXAM.nama);const l=u.toString();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(()=>alert('✅ Link Ujian Berhasil Disalin!\n\n📝 Ujian: '+CURRENT_EXAM.nama+'\n🗂️ ID: '+CURRENT_EXAM.id+'\n🔗 Sesi: '+CURRENT_SESSION+'\n\nLink:\n'+l)).catch(()=>prompt('Salin link ini:',l));}else prompt('Salin link ini:',l);}
+function makeStudentId(n,c){return (n+'__'+c).toLowerCase().replace(/[.$#\[\]\/\s]+/g,'_').replace(/[^a-z0-9_]/g,'');}
+function sessionRef(p){return db.ref(`sessions/${CURRENT_SESSION}/${p}`);}
+async function fbRegister(n,c){myStudentId=makeStudentId(n,c);await sessionRef(`students/${myStudentId}`).update({nama:n,kelas:c,loginAt:Date.now(),finished:false,kicked:false,score:0,total:QUESTIONS.length,answers:{},violations:0,lastViolation:'',violationLog:''});return myStudentId;}
+async function fbRemoveStudent(id){try{await sessionRef(`students/${id}`).remove();}catch(e){}}
+async function fbUpdateAnswer(qIdx,ok){if(!myStudentId)return;try{await sessionRef(`students/${myStudentId}/answers/${qIdx}`).set(ok?1:0);}catch(e){}}
+async function fbMarkFinished(s,t,note){if(!myStudentId)return;try{await sessionRef(`students/${myStudentId}`).update({finished:true,score:s,total:t,finishedAt:Date.now(),note:note||''});}catch(e){}}
+function cleanupListeners(){activeListeners.forEach(f=>{try{f();}catch(e){}});activeListeners=[];quizControlBound=false;}
+const LABELS=['A','B','C','D'];let current=0,score=0,answered=false;let order=[],userAnswers=[],examMode=false;let timerInterval=null,timeLeft=0;let currentQ=null;
+function getQuestionTime(q){if(q.t&&q.t>0)return Math.max(15,q.t);return CONFIG.minTimePerQuestion;}
+let audioCtx=null;function initAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){audioCtx=null;}}}
+function playTone(f,d,ty='sine',v=.15){if(!CONFIG.soundEnabled||!audioCtx)return;const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}
+function soundCorrect(){initAudio();playTone(660,.12);setTimeout(()=>playTone(880,.18),110);}
+function soundWrong(){initAudio();playTone(220,.25,'sawtooth',.12);}
+function soundTick(){if(!CONFIG.soundEnabled||!audioCtx)return;playTone(1000,.05,'square',.05);}
+function soundCountdownBeep(){initAudio();playTone(520,.15,'sine',.18);}
+function soundCountdownGo(){initAudio();playTone(660,.1);setTimeout(()=>playTone(880,.12),90);setTimeout(()=>playTone(1100,.2),180);}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function showScreen(id){['menu-screen','quiz-screen','result-screen','lb-screen','waiting-screen','teacher-screen'].forEach(s=>{const el=document.getElementById(s);if(el){el.classList.add('hidden');el.classList.remove('show');}});const t=document.getElementById(id);if(t){t.classList.remove('hidden');if(id==='result-screen')t.classList.add('show');}}
+function fmtTime(ts){if(!ts)return '-';const d=new Date(ts);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showToast(m,dur=4000){let t=document.getElementById('toast-notification');if(!t){t=document.createElement('div');t.id='toast-notification';document.body.appendChild(t);}t.textContent=m;t.style.opacity='1';clearTimeout(t._timer);t._timer=setTimeout(()=>{t.style.opacity='0';},dur);}
+let cheatCount=0,cheatLog=[],cheatActive=false,lastResizeTime=0;
+function addCheatViolation(reason){if(!examMode||!cheatActive||quizEnded||resultShown)return;cheatCount++;const now=new Date();const jam=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;cheatLog.push(`${jam} - ${reason}`);const banner=document.getElementById('cheat-banner');const countEl=document.getElementById('cheat-count');if(banner){banner.textContent=`⚠️ PERINGATAN ${cheatCount}/3: ${reason} — Pelanggaran dicatat guru!`;banner.classList.add('show');setTimeout(()=>banner.classList.remove('show'),4000);}if(countEl){countEl.textContent=`⚠️ Pelanggaran: ${cheatCount}/3`;countEl.classList.add('show');}try{soundWrong();setTimeout(()=>soundWrong(),250);}catch(e){}showToast(`⚠️ Pelanggaran ${cheatCount}/3: ${reason}`,4000);if(myStudentId){sessionRef(`students/${myStudentId}`).update({violations:cheatCount,lastViolation:reason+' @ '+jam,violationLog:cheatLog.join(' | ')}).catch(()=>{});}if(cheatCount>=3){showToast('🛑 3x pelanggaran! Ujian dihentikan otomatis.',4000);setTimeout(()=>forceEndQuiz('DICURIGAI MENCONTEK - 3x PINDAH TAB / MINIMIZE'),1000);}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden) addCheatViolation('Pindah tab / sembunyikan tab');});
+window.addEventListener('blur',()=>{if(cheatActive&&examMode) addCheatViolation('Jendela tidak aktif / Alt+Tab / Minimize');});
+window.addEventListener('resize',()=>{const now=Date.now();if(now-lastResizeTime<800)return;lastResizeTime=now;if(!cheatActive||!examMode)return;if(window.innerWidth<600||window.innerHeight<400){addCheatViolation('Ukuran layar mengecil / Split screen');}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&cheatActive&&examMode){addCheatViolation('Keluar dari mode Fullscreen');}});
+document.addEventListener('contextmenu',(e)=>{if(cheatActive&&examMode){e.preventDefault();addCheatViolation('Klik kanan / Copy');}});
+document.addEventListener('copy',()=>{if(cheatActive&&examMode) addCheatViolation('Copy teks soal');});
+document.addEventListener('keydown',(e)=>{if(!cheatActive||!examMode)return;if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='J'||e.key==='C'))||(e.ctrlKey&&e.key==='u')){e.preventDefault();addCheatViolation('Buka DevTools / Lihat source');}});
+function renderStudentRows(obj,target,withKick){const entries=Object.entries(obj||{});if(!entries.length){target.innerHTML='<p class="lb-empty">Belum ada siswa yang login.</p>';return;}entries.sort((a,b)=>(a[1].loginAt||0)-(b[1].loginAt||0));let html='';entries.forEach(([id,s])=>{const ans=s.answers||{};let c=0,w=0;const cells=[];for(let i=0;i<QUESTIONS.length;i++){if(ans[i]===1){cells.push('<span class="pcell correct"></span>');c++;}else if(ans[i]===0){cells.push('<span class="pcell wrong"></span>');w++;}else cells.push('<span class="pcell"></span>');}let row='student-row',badge='<span class="badge-status waiting">Menunggu</span>';if(s.kicked){row+=' kicked';badge='<span class="badge-status out">Dikeluarkan</span>';}else if(s.finished){row+=' finished';badge=`<span class="badge-status done">Selesai ${s.score}/${s.total}</span>`;}else if(c+w>0){badge=`<span class="badge-status playing">Mengerjakan ${c+w}/${QUESTIONS.length}</span>`;}html+=`<div class="${row}"><div class="student-info"><div><strong>${escapeHtml(s.nama)}</strong> <small style="color:#888;">(${escapeHtml(s.kelas)})</small> ${badge}</div><div class="student-meta">🕐 Login: ${fmtTime(s.loginAt)} &nbsp;|&nbsp; <span>✅ ${c} • ❌ ${w}</span> ${s.violations?` &nbsp;|&nbsp; <span style="color:#dc3545;font-weight:700;">⚠️ Langgar: ${s.violations}x</span>`:''}</div>${s.lastViolation?`<div style="font-size:.7em;color:#dc3545;">Terakhir: ${escapeHtml(s.lastViolation)}</div>`:''}<div class="progress-strip">${cells.join('')}</div></div>${withKick&&!s.kicked?`<button class="kick-btn" data-id="${id}" ${s.finished?'disabled':''}>🚪 KELUARKAN</button>`:''}</div>`;});target.innerHTML=html;if(withKick){target.querySelectorAll('.kick-btn').forEach(b=>{b.onclick=()=>handleKick(b.dataset.id,b);});}}
+async function handleKick(id,btn){const row=btn.closest('.student-row');const name=row?row.querySelector('strong').textContent:'siswa';if(!confirm(`Keluarkan "${name}" dari sesi ujian?\n\nLaporan siswa akan langsung terkirim apa adanya ke Spreadsheet + Gmail, lalu siswa dikeluarkan.`))return;btn.disabled=true;btn.textContent='⏳...';try{await sessionRef(`students/${id}/kicked`).set(true);await sessionRef(`kicked/${id}`).set(true);await sessionRef(`students/${id}`).update({kickedAt:Date.now()});}catch(e){alert('Gagal: '+e.message);btn.disabled=false;btn.textContent='🚪 KELUARKAN';}}
+function runCountdown(cb){const ov=document.getElementById('countdown-overlay');const n=document.getElementById('countdown-number');const h=document.getElementById('countdown-hint');ov.classList.add('show');h.textContent='Bersiap…';const seq=['3','2','1','MULAI!'];let i=0;const tick=()=>{if(i>=seq.length){ov.classList.remove('show');setTimeout(cb,350);return;}const lab=seq[i];n.textContent=lab;n.classList.remove('pop','go');void n.offsetWidth;if(lab==='MULAI!'){n.classList.add('go');soundCountdownGo();h.textContent='Semoga berhasil! 🎌';}else{soundCountdownBeep();h.textContent='Bersiap…';}n.classList.add('pop');i++;setTimeout(tick,1000);};tick();}
+function startLatihan(){studentName=document.getElementById('student-name').value.trim();studentClass=document.getElementById('student-class').value.trim();if(!studentName||!studentClass){alert("Mohon isi Nama dan Kelas terlebih dahulu!");return;}if(QUESTIONS.length===0){alert('Belum ada soal.');return;}initAudio();examMode=false;wasKicked=false;launchQuiz();}
+async function startUjian(){studentName=document.getElementById('student-name').value.trim();studentClass=document.getElementById('student-class').value.trim();if(!studentName||!studentClass){alert("Mohon isi Nama dan Kelas terlebih dahulu!");return;}if(QUESTIONS.length===0){alert('Belum ada soal.');return;}initAudio();try{await fbRegister(studentName,studentClass);}catch(e){alert('Gagal terhubung ke Firebase: '+e.message);return;}examMode=true;wasKicked=false;document.getElementById('waiting-name').textContent=studentName;document.getElementById('waiting-class').textContent=studentClass;showScreen('waiting-screen');bindWaitingListeners();}
+function bindWaitingListeners(){const lr=sessionRef('students');const c1=lr.on('value',snap=>{const d=snap.val()||{};document.getElementById('waiting-count').textContent=Object.keys(d).length;renderStudentRows(d,document.getElementById('waiting-list'),false);});activeListeners.push(()=>lr.off('value',c1));bindQuizControlListeners(true);}
+function bindQuizControlListeners(isWaiting){if(quizControlBound)return;quizControlBound=true;const sr=sessionRef('status');const c2=sr.on('value',snap=>{const st=snap.val();if(st==='started'&&isWaiting&&!document.getElementById('waiting-screen').classList.contains('hidden')){sr.off('value',c2);quizControlBound=false;bindQuizControlListeners(false);launchQuiz();}else if(st==='ended'){if(!document.getElementById('quiz-screen').classList.contains('hidden')){forceEndQuiz('DIAKHIRI GURU');}else if(!document.getElementById('waiting-screen').classList.contains('hidden')){showToast('🛑 Ujian diakhiri oleh guru sebelum Anda mulai.',3000);cleanupListeners();setTimeout(()=>showScreen('menu-screen'),2000);}}});activeListeners.push(()=>{try{sr.off('value',c2);}catch(e){}quizControlBound=false;});const kr=sessionRef(`kicked/${myStudentId}`);const c3=kr.on('value',snap=>{if(snap.val()===true){handleKickedByTeacher();}});activeListeners.push(()=>{try{kr.off('value',c3);}catch(e){}});}
+async function handleKickedByTeacher(){if(wasKicked)return;wasKicked=true;if(!document.getElementById('quiz-screen').classList.contains('hidden')){showToast('⚠️ Guru mengeluarkan Anda. Laporan dikirim apa adanya…',3000);forceEndQuiz('DIKELUARKAN GURU');setTimeout(()=>{cleanupListeners();showScreen('menu-screen');},3500);}else{showToast('⚠️ Guru mengeluarkan Anda. Laporan dikirim apa adanya…',3000);if(!resultShown){current=0;score=0;order=QUESTIONS.map((_,i)=>i);userAnswers=[];showResult('DIKELUARKAN GURU');}setTimeout(()=>{cleanupListeners();showScreen('menu-screen');},3500);}}
+function initTeacherPanel(){document.getElementById('teacher-session').textContent=CURRENT_SESSION;showScreen('teacher-screen');const lr=sessionRef('students');const c1=lr.on('value',snap=>{const d=snap.val()||{};document.getElementById('teacher-count').textContent=Object.keys(d).length;renderStudentRows(d,document.getElementById('teacher-list'),true);});activeListeners.push(()=>lr.off('value',c1));const sr=sessionRef('status');const c2=sr.on('value',snap=>{updateTeacherStatusUI(snap.val()||'waiting');});activeListeners.push(()=>sr.off('value',c2));}
+function updateTeacherStatusUI(st){const lbl=document.getElementById('teacher-status');const sb=document.getElementById('teacher-start-btn');const eb=document.getElementById('teacher-end-btn');if(st==='started'){lbl.textContent='STARTED ✅';lbl.style.color='#28a745';sb.disabled=true;sb.textContent='✅ UJIAN SEDANG BERJALAN';eb.disabled=false;}else if(st==='ended'){lbl.textContent='ENDED 🛑';lbl.style.color='#dc3545';sb.disabled=true;sb.textContent='✅ UJIAN SUDAH BERAKHIR';eb.disabled=true;}else{lbl.textContent='WAITING ⏳';lbl.style.color='#856404';sb.disabled=false;sb.textContent='▶️ MULAI UJIAN SEKARANG';eb.disabled=true;}}
+document.getElementById('teacher-start-btn').onclick=async()=>{if(!confirm('Yakin MEMULAI ujian untuk semua siswa sekarang?'))return;const b=document.getElementById('teacher-start-btn');b.disabled=true;b.textContent='⏳ Memulai…';try{await sessionRef('status').set('started');await sessionRef('startedAt').set(Date.now());await sessionRef('mode').set('Ujian');}catch(e){alert('Gagal memulai: '+e.message);b.disabled=false;b.textContent='▶️ MULAI UJIAN SEKARANG';}};
+document.getElementById('teacher-end-btn').onclick=async()=>{if(!confirm('AKHIRI ujian?\n\nSemua siswa akan langsung dihentikan, laporan terkirim apa adanya ke Spreadsheet + Gmail, dan tidak bisa lanjut mengerjakan.'))return;try{await sessionRef('status').set('ended');await sessionRef('endedAt').set(Date.now());showToast('✅ Ujian diakhiri. Laporan siswa terkirim otomatis.',3000);}catch(e){alert('Gagal: '+e.message);}};
+document.getElementById('teacher-reset-btn').onclick=async()=>{if(!confirm('Reset sesi?\n\nSemua siswa dihapus dari daftar & status kembali WAITING.'))return;try{await sessionRef('students').remove();await sessionRef('kicked').remove();await sessionRef('status').set('waiting');}catch(e){alert('Gagal reset: '+e.message);}};
+document.getElementById('teacher-copy-link-btn').onclick=()=>{const u=new URL(window.location.href);u.searchParams.delete('guru');u.searchParams.delete('role');u.searchParams.set('sesi',CURRENT_SESSION);u.searchParams.set('ujian',CURRENT_EXAM.id);u.searchParams.set('nama',CURRENT_EXAM.nama);const l=u.toString();navigator.clipboard.writeText(l).then(()=>alert('✅ Link siswa disalin:\n\n'+l)).catch(()=>prompt('Salin link:',l));};
+function launchQuiz(){cheatCount=0;cheatLog=[];cheatActive=examMode;const cc=document.getElementById('cheat-count');if(cc)cc.classList.remove('show');runCountdown(()=>{current=0;score=0;answered=false;userAnswers=[];quizEnded=false;resultShown=false;order=CONFIG.shuffleQuestions?shuffle(QUESTIONS.map((_,i)=>i)):QUESTIONS.map((_,i)=>i);showScreen('quiz-screen');renderQuestion();});}
+function forceEndQuiz(reason){if(quizEnded||resultShown)return;quizEnded=true;cheatActive=false;clearInterval(timerInterval);answered=true;document.querySelectorAll('.option').forEach(el=>el.classList.add('disabled'));showToast('🛑 '+reason+'. Laporan dikirim apa adanya…',3000);while(userAnswers.length<order.length){const qIdx=order[userAnswers.length];userAnswers.push({qIdx,selected:-1,correct:QUESTIONS[qIdx].a,isCorrect:false,timedOut:true});}setTimeout(()=>showResult(reason),1200);}
+function renderQuestion(){answered=false;const qIdx=order[current];let q=QUESTIONS[qIdx];let options=q.o.slice();let correct=q.a;if(CONFIG.shuffleOptions){const pairs=options.map((opt,i)=>({opt,isCorrect:i===correct}));const sh=shuffle(pairs);options=sh.map(p=>p.opt);correct=sh.findIndex(p=>p.isCorrect);}q={...q,o:options,a:correct};currentQ=q;document.getElementById('question-text').textContent=q.q;document.getElementById('progress-text').textContent=`Soal ${current+1} / ${order.length}`;document.getElementById('score-text').textContent=`Skor: ${score}`;document.getElementById('progress-fill').style.width=`${(current/order.length)*100}%`;const c=document.getElementById('options-container');c.innerHTML='';q.o.forEach((opt,i)=>{const b=document.createElement('button');b.className='option';b.innerHTML=`<span class="label">${LABELS[i]}.</span> <span>${opt}</span>`;b.onclick=()=>selectAnswer(i,q);c.appendChild(b);});const fb=document.getElementById('feedback');fb.className='feedback';fb.innerHTML='';document.getElementById('next-btn').disabled=true;document.getElementById('next-btn').textContent=current===order.length-1?'Lihat Hasil →':'Lanjut →';startTimer(q);}
+function startTimer(q){clearInterval(timerInterval);const el=document.getElementById('timer-display');const tot=getQuestionTime(q);if(tot<=0){el.style.display='none';return;}el.style.display='inline-block';timeLeft=tot;updateTimerDisplay();timerInterval=setInterval(()=>{timeLeft--;updateTimerDisplay();if(timeLeft<=5&&timeLeft>0)soundTick();if(timeLeft<=0){clearInterval(timerInterval);timeOut();}},1000);}
+function updateTimerDisplay(){const el=document.getElementById('timer-display');el.textContent=`⏱️ ${timeLeft}s`;el.classList.toggle('warning',timeLeft<=5);}
+function timeOut(){if(answered||quizEnded)return;answered=true;const q=currentQ;userAnswers.push({qIdx:order[current],selected:-1,correct:q.a,isCorrect:false,timedOut:true});if(examMode)fbUpdateAnswer(current,false);document.querySelectorAll('.option').forEach((el,i)=>{el.classList.add('disabled');if(i===q.a)el.classList.add('correct');});if(!examMode){soundWrong();const fb=document.getElementById('feedback');fb.className='feedback show wrong';fb.innerHTML=`⏰ Waktu habis! Jawaban benar: <b>${LABELS[q.a]}. ${q.o[q.a]}</b>${q.p?`<small>💡 ${q.p}</small>`:''}`;}document.getElementById('next-btn').disabled=false;document.getElementById('score-text').textContent=`Skor: ${score}`;}
+function selectAnswer(sel,q){if(answered||quizEnded)return;answered=true;clearInterval(timerInterval);const corr=q.a;const opts=document.querySelectorAll('.option');const isCorrect=sel===corr;if(examMode){opts.forEach((el,i)=>{el.classList.add('disabled');if(i===sel)el.classList.add('selected');});if(isCorrect)score++;userAnswers.push({qIdx:order[current],selected:sel,correct:corr,isCorrect});fbUpdateAnswer(current,isCorrect);}else{opts.forEach((el,i)=>{el.classList.add('disabled');if(i===corr)el.classList.add('correct');if(i===sel&&i!==corr)el.classList.add('wrong');});if(isCorrect){score++;soundCorrect();}else soundWrong();userAnswers.push({qIdx:order[current],selected:sel,correct:corr,isCorrect});const fb=document.getElementById('feedback');fb.className='feedback show '+(isCorrect?'correct':'wrong');fb.innerHTML=isCorrect?`✅ Benar!${q.p?`<small>💡 ${q.p}</small>`:''}`:`❌ Salah. Jawaban benar: <b>${LABELS[corr]}. ${q.o[corr]}</b>${q.p?`<small>💡 ${q.p}</small>`:''}`;}document.getElementById('score-text').textContent=`Skor: ${score}`;document.getElementById('next-btn').disabled=false;}
+document.getElementById('next-btn').onclick=()=>{if(quizEnded)return;current++;if(current>=order.length)showResult();else renderQuestion();};
+function showResult(forceNote){if(resultShown)return;resultShown=true;clearInterval(timerInterval);cheatActive=false;const cc=document.getElementById('cheat-count');if(cc)cc.classList.remove('show');let finalNote=forceNote||'';if(cheatCount>0){const extra=`Pelanggaran: ${cheatCount}x (${cheatLog.join('; ')})`;finalNote=finalNote?finalNote+' | '+extra:extra;}showScreen('result-screen');const pct=order.length?Math.round((score/order.length)*100):0;document.getElementById('final-score').textContent=`${score} / ${order.length}`;let msg='';if(finalNote)msg=`🛑 ${finalNote} — Nilai dihitung apa adanya.`;else if(pct>=90)msg='🌟 Luar biasa! Pemahaman kamu sangat bagus!';else if(pct>=70)msg='👍 Bagus! Sedikit lagi sempurna.';else if(pct>=50)msg='💪 Cukup baik. Terus berlatih!';else msg='📚 Jangan menyerah. Ulangi dan pelajari lagi!';document.getElementById('final-detail').innerHTML=`${pct}% benar<br>${msg}<br><small style="color:#999;">Sesi: ${CURRENT_SESSION} | Mode: ${examMode?'Ujian':'Latihan'} | Siswa: ${studentName} (${studentClass}) | Sumber: KOTOBA BAB 1~35</small>`;const list=document.getElementById('review-list');list.innerHTML='<h3 style="margin-bottom:10px;color:#333;">Review Jawaban &amp; Penjelasan:</h3>';let wrong=[];userAnswers.forEach((ua,i)=>{const q=QUESTIONS[ua.qIdx];const d=document.createElement('div');d.className='review-item '+(ua.isCorrect?'correct':'wrong');const ya=ua.selected===-1?'<span class="no">(tidak dijawab / waktu habis)</span>':`<span class="${ua.isCorrect?'ok':'no'}">${LABELS[ua.selected]}. ${q.o[ua.selected]}</span>`;if(!ua.isCorrect)wrong.push(i+1);d.innerHTML=`<div class="review-q">${i+1}. ${q.q}</div><div class="review-a">Jawabanmu: ${ya} ${!ua.isCorrect?` | Benar: <span class="ok">${LABELS[ua.correct]}. ${q.o[ua.correct]}</span>`:''}</div>${q.p?`<div class="review-p">💡 ${q.p}</div>`:''}`;list.appendChild(d);});if(examMode)fbMarkFinished(score,order.length,finalNote);saveToLeaderboard(score,order.length);sendReportToGoogleSheets(score,order.length,pct,wrong.join(', '),finalNote);setTimeout(()=>{cleanupListeners();},2000);}
+function sendReportToGoogleSheets(score,total,pct,wrongNumbers,forceNote){const statusEl=document.getElementById('send-status');const retryBtn=document.getElementById('retry-send-btn');if(sendingReport)return;sendingReport=true;if(retryBtn)retryBtn.style.display='none';if(!GOOGLE_SCRIPT_URL||GOOGLE_SCRIPT_URL.includes('URL_HASIL_DEPLOY')){statusEl.innerHTML="⚠️ URL Google Apps Script belum diatur.";statusEl.style.color="red";sendingReport=false;return;}statusEl.textContent="⏳ Mengirim laporan ke Google Sheets dan Email...";statusEl.style.color="#667eea";lastReportPayload={score,total,pct,wrong:wrongNumbers||"Tidak ada",note:forceNote||""};const now=new Date();const payload={sesi:CURRENT_SESSION,ujianId:CURRENT_EXAM.id,ujianNama:CURRENT_EXAM.nama,attemptId:'ATT-'+now.getTime()+'-'+Math.random().toString(36).substring(2,6),tanggal:now.toLocaleDateString('id-ID'),waktu:now.toLocaleTimeString('id-ID'),nama:studentName,kelas:studentClass,kategori:"KOTOBA BAB 1~35 - UJIAN KOSAKATA BAB 11~20",mode:examMode?"Ujian":"Latihan",skor:score,total,persentase:pct,detailSalah:wrongNumbers||"Tidak ada",catatan:forceNote||""};const body=new URLSearchParams();body.append('data',JSON.stringify(payload));fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(async res=>{const t=await res.text();if(!res.ok)throw new Error(`HTTP ${res.status}: ${t}`);let j=null;try{j=JSON.parse(t);}catch(e){j={raw:t};}return j;}).then(j=>{sendingReport=false;if(j&&j.ok===true){statusEl.innerHTML=`✅ Laporan berhasil dikirim!<br><small>${j.email?`Email: ${j.email}`:''} ${forceNote?`• ${forceNote}`:''}</small>`;statusEl.style.color="#28a745";}else if(j&&j.ok===false){throw new Error(j.error||'Server menolak');}else{throw new Error('Response tidak dikenali');}}).catch(e=>{sendingReport=false;statusEl.innerHTML=`❌ Gagal kirim laporan: ${e.message}<br><small>Klik tombol di bawah untuk mencoba lagi.</small>`;statusEl.style.color="red";if(retryBtn)retryBtn.style.display='inline-block';});}
+function getLeaderboard(){try{return JSON.parse(localStorage.getItem(CONFIG.leaderboardKey))||[];}catch(e){return[];}}
+function saveToLeaderboard(sc,total){const e={score:sc,total,pct:total?Math.round((sc/total)*100):0,mode:examMode?'Ujian':'Latihan',date:new Date().toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})};const lb=getLeaderboard();lb.push(e);lb.sort((a,b)=>b.pct-a.pct||b.score-a.score);localStorage.setItem(CONFIG.leaderboardKey,JSON.stringify(lb.slice(0,CONFIG.maxLeaderboard)));}
+function renderLeaderboard(){const lb=getLeaderboard();const c=document.getElementById('lb-content');if(!lb.length){c.innerHTML='<p class="lb-empty">Belum ada skor tersimpan.</p>';return;}let h='<table class="lb-table"><thead><tr><th>#</th><th>Skor</th><th>%</th><th>Mode</th><th>Tanggal</th></tr></thead><tbody>';lb.forEach((e,i)=>{const m=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);h+=`<tr><td>${m}</td><td>${e.score}/${e.total}</td><td>${e.pct}%</td><td>${e.mode}</td><td>${e.date}</td></tr>`;});h+='</tbody></table>';c.innerHTML=h;}
+document.getElementById('copy-session-btn').addEventListener('click',copySessionLink);
+document.getElementById('start-normal-btn').onclick=startLatihan;
+document.getElementById('start-exam-btn').onclick=startUjian;
+document.getElementById('waiting-back-btn').onclick=async()=>{if(!confirm('Kembali ke Menu? Kamu akan dihapus dari daftar siswa di ruang tunggu.'))return;cleanupListeners();try{await fbRemoveStudent(myStudentId);}catch(e){}myStudentId=null;showScreen('menu-screen');};
+document.getElementById('restart-btn').onclick=()=>{resultShown=false;quizEnded=false;wasKicked=false;startLatihan();};
+document.getElementById('back-menu-btn').onclick=()=>{cleanupListeners();showScreen('menu-screen');};
+document.getElementById('show-lb-btn').onclick=()=>{renderLeaderboard();showScreen('lb-screen');};
+document.getElementById('lb-back-btn').onclick=()=>showScreen('menu-screen');
+document.getElementById('clear-lb-btn').onclick=()=>{if(confirm('Hapus semua skor di leaderboard?')){localStorage.removeItem(CONFIG.leaderboardKey);renderLeaderboard();}};
+document.getElementById('retry-send-btn').onclick=()=>{if(lastReportPayload&&!sendingReport)sendReportToGoogleSheets(lastReportPayload.score,lastReportPayload.total,lastReportPayload.pct,lastReportPayload.wrong,lastReportPayload.note);};
+function updateMenuInfo(){document.getElementById('menu-subtitle').textContent=`${QUESTIONS.length} Soal • Sumber: KOTOBA BAB 1~35`;document.getElementById('timer-badge').textContent=`⏱️ ${CONFIG.minTimePerQuestion}s / soal`;}
+function init(){updateMenuInfo();updateSessionUI();isTeacher=detectRole();if(isTeacher)initTeacherPanel();else showScreen('menu-screen');}
+init();
+</script>
+</body>
+</html>
